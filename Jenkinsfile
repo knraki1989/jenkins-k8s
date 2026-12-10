@@ -1,3 +1,4 @@
+
 pipeline {
     agent {
         label 'docker-agent'
@@ -20,6 +21,12 @@ pipeline {
         stage('Verify Deployment') {
             steps {
                 sh 'kubectl rollout status deployment/multistage-deployment'
+            }
+        }
+
+        stage('List Generated Pods') {
+            steps {
+                sh 'kubectl get pods -o wide'
             }
         }
     }
